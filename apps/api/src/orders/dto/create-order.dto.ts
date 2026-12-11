@@ -7,7 +7,6 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-  IsUrl,
   Matches,
   Max,
   MaxLength,
@@ -77,7 +76,4 @@ export class CreateOrderDto {
 
   @IsBoolean()
   isMember: boolean;
-
-  @IsUrl({ require_tld: false, protocols: ["http", "https"] })
-  returnUrl: string;
 }

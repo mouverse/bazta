@@ -7,6 +7,7 @@ import {
   Logger,
   NotFoundException,
 } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { StripeService } from "../stripe/stripe.service.js";
 import { CreateOrderDto } from "./dto/create-order.dto.js";
@@ -18,10 +19,22 @@ const round = (amount: number) => Math.round(amount * 100) / 100;
 export class OrdersService {
   private readonly logger = new Logger(OrdersService.name);
 
+  /** Public storefront origin for Stripe's return URLs. Never taken from a request. */
+  private readonly siteUrl: string;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly stripe: StripeService,
-  ) {}
+    config: ConfigService,
+  ) {
+    const siteUrl =
+      config.get<string>("SITE_URL") ??
+      (process.env.NODE_ENV === "production"
+        ? undefined
+        : "http://localhost:3000");
+    if (!siteUrl) throw new Error("SITE_URL is not set.");
+    this.siteUrl = siteUrl.replace(/\/$/, "");
+  }
 
   /**
    * Saves the order as PENDING_PAYMENT, then opens a Stripe Checkout session
@@ -102,8 +115,6 @@ export class OrdersService {
       },
     });
 
-    const returnUrl = dto.returnUrl.replace(/\/$/, "");
-
     let session;
     try {
       session = await this.stripe.stripe.checkout.sessions.create({
@@ -122,8 +133,8 @@ export class OrdersService {
           },
         })),
         metadata: { orderId: order.id, orderNumber: String(order.number) },
-        success_url: `${returnUrl}/checkout/complete?order=${order.id}`,
-        cancel_url: `${returnUrl}/checkout?cancelled=1`,
+        success_url: `${this.siteUrl}/checkout/complete?order=${order.id}`,
+        cancel_url: `${this.siteUrl}/checkout?cancelled=1`,
       });
     } catch (e) {
       this.logger.error(`Stripe checkout failed for order ${order.id}`, e);

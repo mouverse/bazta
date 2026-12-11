@@ -3,7 +3,6 @@
 import type { CustomerDetails } from "@bazta/types";
 import { getCart } from "lib/bazta/cart";
 import { createOrder, OrderError } from "lib/bazta/orders";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export type CheckoutState = {
@@ -43,12 +42,6 @@ export async function placeOrder(
   const cart = await getCart();
   if (!cart.lines.length) redirect("/cart");
 
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const protocol =
-    h.get("x-forwarded-proto") ??
-    (host?.startsWith("localhost") ? "http" : "https");
-
   let checkoutUrl: string;
   try {
     const result = await createOrder({
@@ -58,7 +51,6 @@ export async function placeOrder(
         quantity: line.quantity,
       })),
       isMember: cart.isMember,
-      returnUrl: `${protocol}://${host}`,
     });
     checkoutUrl = result.checkoutUrl;
   } catch (e) {

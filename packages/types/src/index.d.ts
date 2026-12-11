@@ -131,8 +131,6 @@ export type CreateOrderInput = {
   customer: CustomerDetails;
   items: CartEntry[];
   isMember: boolean;
-  /** Storefront origin, used for the Stripe success and cancel URLs. */
-  returnUrl: string;
 };
 
 export type OrderItem = {
