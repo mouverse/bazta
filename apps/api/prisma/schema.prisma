@@ -1,0 +1,98 @@
+// Bazta database: products, categories and orders. Orders are written by
+// POST /orders.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  handle      String    @id
+  title       String
+  description String
+  /// Order in the navigation.
+  position    Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  sku            String      @unique
+  gtin           String?
+  handle         String      @unique
+  title          String
+  brand          String?
+  description    String
+  /// ProductSpec[]: [{ name, value }]
+  specs          Json        @default("[]")
+  categoryHandle String
+  category       Category    @relation(fields: [categoryHandle], references: [handle])
+  tags           String[]
+  /// ProductImage[]: the first one is the featured image.
+  images         Json        @default("[]")
+  currencyCode   String      @default("AED")
+  regularPrice   Decimal     @db.Decimal(10, 2)
+  /// Always <= regularPrice.
+  memberPrice    Decimal     @db.Decimal(10, 2)
+  stock          Int         @default(0)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+
+  @@index([categoryHandle])
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CANCELLED
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  number          Int         @unique @default(autoincrement())
+  status          OrderStatus @default(PENDING_PAYMENT)
+
+  // Customer details, typed at checkout. No accounts.
+  customerName    String
+  customerPhone   String
+  address         String
+  city            String
+  notes           String?
+
+  isMember        Boolean     @default(false)
+  currencyCode    String
+  subtotal        Decimal     @db.Decimal(10, 2)
+  memberSavings   Decimal     @db.Decimal(10, 2)
+  total           Decimal     @db.Decimal(10, 2)
+
+  stripeSessionId String?     @unique
+  paidAt          DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@index([customerPhone])
+}
+
+/// A snapshot of the product at the time of ordering, so later price or
+/// title changes don't rewrite old orders.
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  sku       String
+  title     String
+  image     String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(10, 2)
+  lineTotal Decimal @db.Decimal(10, 2)
+
+  @@index([orderId])
+}
