@@ -1,0 +1,15 @@
+{
+  "name": "bazta",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "typecheck": "turbo run typecheck",
+    "db:migrate": "pnpm --filter @bazta/api db:migrate"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}

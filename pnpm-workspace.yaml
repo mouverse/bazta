@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Prisma needs its engines (migrations) and tsx needs esbuild.
+allowBuilds:
+  "@prisma/engines": true
+  esbuild: true
+  prisma: true
