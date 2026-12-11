@@ -14,6 +14,9 @@ RUN pnpm install --frozen-lockfile --filter @bazta/web...
 
 COPY apps/web apps/web
 COPY packages packages
+# `next build` prerenders the product and category pages, so it fetches the catalog from the API.
+# Pass a publicly reachable API URL as a Dokploy build-time argument (the build can't resolve internal service names).
+ARG BAZTA_API_URL
 RUN pnpm --filter @bazta/web build && rm -rf apps/web/.next/cache
 
 # Production dependencies only, in a self-contained folder.
@@ -33,5 +36,5 @@ COPY --from=build --chown=node:node /repo/apps/web/.next ./.next
 USER node
 EXPOSE 3000
 
-# BAZTA_API_URL is a runtime variable: set it in Dokploy, not here.
+# BAZTA_API_URL is also read at runtime: set it in Dokploy's environment, not here.
 CMD ["./node_modules/.bin/next", "start"]
