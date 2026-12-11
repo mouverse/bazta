@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" role="img" aria-labelledby="t d">
+  <title id="t">Shopify sync options</title>
+  <desc id="d">Changes reach the sync app by a webhook from the central system, a scheduled pull, or a file the merchant uploads. The app compares with Shopify through GraphQL, skips products that are tagged no-sync in Shopify or flagged by the central system, and pushes only the differences.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0F172A; }
+      .title { font-size: 21px; font-weight: 700; }
+      .sub { font-size: 14px; fill: #64748B; }
+      .col { font-size: 16.5px; font-weight: 700; }
+      .ct { font-size: 15px; font-weight: 700; }
+      .b { font-size: 13.5px; fill: #334155; }
+      .note { font-size: 13px; fill: #64748B; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; font-weight: 700; }
+      .n { font-size: 13px; font-weight: 700; fill: #fff; }
+    </style>
+  </defs>
+
+  <rect x=".5" y=".5" width="999" height="759" rx="16" fill="#fff" stroke="#E2E8F0"/>
+  <text x="25" y="46" class="title">Syncing the central catalogue into Shopify</text>
+  <text x="25" y="70" class="sub">Choose how changes arrive and how we protect the merchant. Everything after that is the same.</text>
+
+  <!-- ============ Column 1: how changes arrive ============ -->
+  <rect x="25" y="96" width="290" height="520" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <circle cx="55" cy="126" r="13" fill="#2563EB"/><text x="55" y="131" class="n" text-anchor="middle">1</text>
+  <text x="77" y="132" class="col">How changes reach us</text>
+  <text x="41" y="154" class="sub">Pick what fits the business</text>
+
+  <rect x="41" y="172" width="258" height="112" rx="10" fill="#fff" stroke="#BFDBFE"/>
+  <circle cx="63" cy="196" r="12" fill="#2563EB"/><text x="63" y="201" class="n" text-anchor="middle">A</text>
+  <text x="84" y="201" class="ct">Webhook from central</text>
+  <text x="57" y="226" class="b">Central calls us when something</text>
+  <text x="57" y="245" class="b">changes, like a sale in a shop.</text>
+  <text x="57" y="264" class="b">Best for stock: updates in seconds.</text>
+
+  <rect x="41" y="296" width="258" height="112" rx="10" fill="#fff" stroke="#BFDBFE"/>
+  <circle cx="63" cy="320" r="12" fill="#2563EB"/><text x="63" y="325" class="n" text-anchor="middle">B</text>
+  <text x="84" y="325" class="ct">Scheduled pull (cron)</text>
+  <text x="57" y="350" class="b">Every few minutes we ask central</text>
+  <text x="57" y="369" class="b">what changed since the last run.</text>
+  <text x="57" y="388" class="b">Simple and reliable, small delay.</text>
+
+  <rect x="41" y="420" width="258" height="112" rx="10" fill="#fff" stroke="#BFDBFE"/>
+  <circle cx="63" cy="444" r="12" fill="#2563EB"/><text x="63" y="449" class="n" text-anchor="middle">C</text>
+  <text x="84" y="449" class="ct">File upload</text>
+  <text x="57" y="474" class="b">No API on their side? The merchant</text>
+  <text x="57" y="493" class="b">uploads a CSV file themselves.</text>
+  <text x="57" y="512" class="b">Slowest, but works for anyone.</text>
+
+  <text x="170" y="580" class="note" text-anchor="middle">Same steps after this, whichever is used.</text>
+
+  <path d="M315 356 H351" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- ============ Column 2: our sync app ============ -->
+  <rect x="355" y="96" width="290" height="520" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="385" cy="126" r="13" fill="#0F172A"/><text x="385" y="131" class="n" text-anchor="middle">2</text>
+  <text x="407" y="132" class="col">Our sync app</text>
+  <text x="371" y="154" class="sub">Same for every option</text>
+
+  <rect x="371" y="172" width="258" height="92" rx="10" fill="#fff" stroke="#E2E8F0"/>
+  <text x="387" y="200" class="ct">Compare with Shopify</text>
+  <text x="387" y="225" class="b">Read the product through GraphQL</text>
+  <text x="387" y="244" class="b">and find what differs from central.</text>
+
+  <path d="M500 264 V284" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="371" y="288" width="258" height="176" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="387" y="316" class="ct">Protect the merchant's work</text>
+  <text x="387" y="340" class="b">Skip the product if either is set:</text>
+  <rect x="387" y="350" width="226" height="32" rx="8" fill="#fff" stroke="#FCD34D"/>
+  <text x="500" y="371" class="b" text-anchor="middle" style="fill:#0F172A;font-weight:600">Tag no-sync in Shopify</text>
+  <text x="500" y="400" class="note" text-anchor="middle">or</text>
+  <rect x="387" y="410" width="226" height="32" rx="8" fill="#fff" stroke="#FCD34D"/>
+  <text x="500" y="431" class="b" text-anchor="middle" style="fill:#0F172A;font-weight:600">Flag sent by central</text>
+
+  <path d="M500 464 V484" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="371" y="488" width="258" height="92" rx="10" fill="#fff" stroke="#E2E8F0"/>
+  <text x="387" y="516" class="ct">Push only the differences</text>
+  <text x="387" y="541" class="b">Small batches, paced by Shopify's</text>
+  <text x="387" y="560" class="b">rate limit; retried if throttled.</text>
+
+  <path d="M645 356 H681" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- ============ Column 3: Shopify ============ -->
+  <rect x="685" y="96" width="290" height="520" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="715" cy="126" r="13" fill="#047857"/><text x="715" y="131" class="n" text-anchor="middle">3</text>
+  <text x="737" y="132" class="col">Shopify</text>
+  <text x="701" y="154" class="sub">Admin GraphQL API</text>
+
+  <rect x="701" y="172" width="258" height="76" rx="10" fill="#fff" stroke="#A7F3D0"/>
+  <text x="717" y="203" class="mono" style="fill:#047857">productSet</text>
+  <text x="717" y="226" class="b">create new products</text>
+
+  <rect x="701" y="258" width="258" height="76" rx="10" fill="#fff" stroke="#A7F3D0"/>
+  <text x="717" y="289" class="mono" style="fill:#047857">productVariantsBulkUpdate</text>
+  <text x="717" y="312" class="b">update prices</text>
+
+  <rect x="701" y="344" width="258" height="76" rx="10" fill="#fff" stroke="#A7F3D0"/>
+  <text x="717" y="375" class="mono" style="fill:#047857">inventorySetQuantities</text>
+  <text x="717" y="398" class="b">set stock</text>
+
+  <rect x="701" y="430" width="258" height="76" rx="10" fill="#fff" stroke="#A7F3D0"/>
+  <text x="717" y="461" class="mono" style="fill:#047857">bulkOperationRunMutation</text>
+  <text x="717" y="484" class="b">first import of a big catalogue</text>
+
+  <text x="830" y="580" class="note" text-anchor="middle">Everything goes through GraphQL.</text>
+
+  <!-- ============ Footer ============ -->
+  <rect x="25" y="636" width="950" height="98" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="45" y="666" class="ct" style="font-size:15.5px">Which one do we use? It depends on the business.</text>
+  <text x="45" y="690" class="b">How fresh does stock need to be? Can the central system call us, or can we only ask it?</text>
+  <text x="45" y="711" class="b">Does it have an API at all? If not, a file upload still works.</text>
+</svg>
