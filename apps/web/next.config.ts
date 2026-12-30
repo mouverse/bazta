@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
     staleTimes: { dynamic: 30, static: 60 },
   },
   images: {
+    // Load product photos straight from their host: it refuses requests from our server.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
